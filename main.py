@@ -4,7 +4,7 @@ import terminal
 from terminal import MenuOption
 
 
-def view_settings() -> None:
+def view_settings() -> None:    
     options = [
         MenuOption("Switch to arrow-keys controller", terminal.activate_keys_controller),
         MenuOption("Switch to typed input controller", terminal.activate_input_controller),
@@ -12,6 +12,8 @@ def view_settings() -> None:
     ]
 
     while True:
+
+        current_mode: str = "arrow keys"
         if terminal.use_keys_controller is True:
             current_mode = "arrow keys"
         elif terminal.use_input_controller is True: 
